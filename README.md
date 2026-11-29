@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Disaster Management and Emergency Response System
 ### *With Priority-Based Rescue Allocation and Relief Resource Tracking*
 
@@ -347,8 +348,8 @@ All passwords are cryptographically hashed using **SHA-256**:
 | Role | Username | Password | Features Accessible |
 | :--- | :--- | :--- | :--- |
 | **Administrator** | `admin` | `admin123` | Full system access: Incidents, Teams, Allocation, Victims, Resources, Shelters, Reports, Audit Trail |
-| **Rescue Officer** | `officer_sarah` | `rescue123` | Operational access: Incidents, Teams, Priority Allocation, Help Requests, Reports |
-| **Volunteer** | `volunteer_emily`| `volunteer123`| Field access: View Incidents, Register Victims, Relief Resources, Shelter Logistics |
+| **Rescue Officer** | `officer_vikram` | `rescue123` | Operational access: Incidents, Teams, Priority Allocation, Help Requests, Reports |
+| **Volunteer** | `volunteer_ananya`| `volunteer123`| Field access: View Incidents, Register Victims, Relief Resources, Shelter Logistics |
 
 > *Tip: The Login screen includes one-click demo sign-in buttons for seamless examiner evaluation.*
 
@@ -364,3 +365,7 @@ All passwords are cryptographically hashed using **SHA-256**:
 - [x] **Relief Inventory Transaction**: In *Relief Inventory*, note stock of First Aid Kits. Distribute 25 units to an incident. Verify stock decreases and shipment appears in the distribution log. Attempt to distribute 100,000 units to demonstrate **transaction rollback and negative inventory prevention**.
 - [x] **Shelter Overcapacity Prevention**: In *Emergency Shelters*, choose a shelter near capacity. Attempt to check in a group exceeding available space. Verify that `CapacityExceededException` blocks the check-in.
 - [x] **Analytical Reports & CSV Export**: In *Analytical Reports*, cycle through the 6 relational queries. Click *Export Report to CSV* and inspect the exported file.
+=======
+# Disaster-Management-and-Emergency-Response-System
+project is a Java-based desktop application that helps emergency coordinators manage disasters, assign rescue teams, distribute relief supplies, and accommodate affected people safely.
+>>>>>>> 0be4717b1c34838892e48514b824b43b96eabe2a

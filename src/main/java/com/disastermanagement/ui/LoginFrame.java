@@ -1,6 +1,5 @@
 package com.disastermanagement.ui;
 
-import com.disastermanagement.database.DatabaseConnection;
 import com.disastermanagement.exception.AuthenticationException;
 import com.disastermanagement.model.User;
 import com.disastermanagement.service.AuthenticationService;
@@ -163,8 +162,8 @@ public class LoginFrame extends JFrame {
         demoButtonsPanel.setMaximumSize(new Dimension(Integer.MAX_VALUE, 32));
 
         JButton btnAdmin = createQuickFillBtn("Admin", "admin", "admin123");
-        JButton btnOfficer = createQuickFillBtn("Officer", "officer_sarah", "rescue123");
-        JButton btnVol = createQuickFillBtn("Volunteer", "volunteer_emily", "volunteer123");
+        JButton btnOfficer = createQuickFillBtn("Officer", "officer_vikram", "rescue123");
+        JButton btnVol = createQuickFillBtn("Volunteer", "volunteer_ananya", "volunteer123");
 
         demoButtonsPanel.add(btnAdmin);
         demoButtonsPanel.add(btnOfficer);

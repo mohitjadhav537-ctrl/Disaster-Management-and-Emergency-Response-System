@@ -1,7 +1,6 @@
 package com.disastermanagement.ui;
 
 import com.disastermanagement.dao.DisasterDAO;
-import com.disastermanagement.dao.RescueTeamDAO;
 import com.disastermanagement.model.Assignment;
 import com.disastermanagement.model.Disaster;
 import com.disastermanagement.model.RescueTeam;
@@ -27,7 +26,6 @@ public class AssignmentPanel extends JPanel {
     private final User currentUser;
     private final RescueAllocationService allocationService = new RescueAllocationService();
     private final DisasterDAO disasterDAO = new DisasterDAO();
-    private final RescueTeamDAO teamDAO = new RescueTeamDAO();
 
     private JComboBox<Disaster> incidentDropdown;
     private JTable evaluationTable;

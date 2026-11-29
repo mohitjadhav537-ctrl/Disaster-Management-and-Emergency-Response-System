@@ -29,31 +29,31 @@ SET FOREIGN_KEY_CHECKS = 1;
 -- 1. Insert Users
 -- ----------------------------------------------------------------------------
 INSERT INTO users (user_id, full_name, username, password_hash, phone, role, status) VALUES
-(1, 'Dr. Robert Vance (Director)', 'admin', '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9', '+1-555-0100', 'Admin', 'Active'),
-(2, 'Capt. Sarah Connor (NDRF Lead)', 'officer_sarah', '1ae660dae3897fd562e05c36ca0acd1fe7f1547a2f9e038d23b11c2dbc705573', '+1-555-0201', 'Rescue Officer', 'Active'),
-(3, 'Lt. Marcus Brody (Coast Guard)', 'officer_marcus', '1ae660dae3897fd562e05c36ca0acd1fe7f1547a2f9e038d23b11c2dbc705573', '+1-555-0202', 'Rescue Officer', 'Active'),
-(4, 'Emily Watson (Medical Volunteer)', 'volunteer_emily', '25a21eab5feca60534fc732ff65e27984b61e43d0c7a4614b9710cd01456c37a', '+1-555-0301', 'Volunteer', 'Active'),
-(5, 'David Kim (Logistics Volunteer)', 'volunteer_david', '25a21eab5feca60534fc732ff65e27984b61e43d0c7a4614b9710cd01456c37a', '+1-555-0302', 'Volunteer', 'Active');
+(1, 'Dr. Rajesh Deshmukh (Director, NDMA)', 'admin', '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9', '+91-98201-11000', 'Admin', 'Active'),
+(2, 'Insp. Vikram Rathore (NDRF Lead)', 'officer_vikram', '1ae660dae3897fd562e05c36ca0acd1fe7f1547a2f9e038d23b11c2dbc705573', '+91-98201-22001', 'Rescue Officer', 'Active'),
+(3, 'Cmdr. Arjun Nair (Coast Guard)', 'officer_arjun', '1ae660dae3897fd562e05c36ca0acd1fe7f1547a2f9e038d23b11c2dbc705573', '+91-98201-22002', 'Rescue Officer', 'Active'),
+(4, 'Ananya Iyer (Medical Volunteer)', 'volunteer_ananya', '25a21eab5feca60534fc732ff65e27984b61e43d0c7a4614b9710cd01456c37a', '+91-98201-33001', 'Volunteer', 'Active'),
+(5, 'Rohan Kulkarni (Logistics Volunteer)', 'volunteer_rohan', '25a21eab5feca60534fc732ff65e27984b61e43d0c7a4614b9710cd01456c37a', '+91-98201-33002', 'Volunteer', 'Active');
 
 -- ----------------------------------------------------------------------------
 -- 2. Insert Disaster Incidents
 -- ----------------------------------------------------------------------------
 INSERT INTO disasters (disaster_id, title, disaster_type, description, location, severity, people_affected, status, reported_at) VALUES
-(1, 'River Valley Flash Flood', 'Flood', 'Catastrophic flash flooding following heavy torrential monsoon rains. 3 residential sectors inundated.', 'Sector 4 & 5, River Valley Basin', 'Critical', 450, 'Response in Progress', NOW() - INTERVAL 12 HOUR),
-(2, 'Downtown High-Rise Commercial Fire', 'Fire', 'Multi-alarm industrial structure fire with heavy toxic smoke spreading to adjacent apartment blocks.', '742 Evergreen Terrace, Downtown', 'High', 120, 'Response in Progress', NOW() - INTERVAL 6 HOUR),
-(3, 'Coastal Cyclone Warning & Storm Surge', 'Cyclone', 'Category 3 Cyclone approaching coastal shoreline with storm surge up to 4 meters anticipated.', 'Bay Area Coastal District', 'Critical', 1200, 'Reported', NOW() - INTERVAL 3 HOUR),
-(4, 'Eastern Foothills Rockslide', 'Landslide', 'Sudden landslide blocking State Highway 10 and threatening 15 rural hillside residences.', 'Mile Marker 45, Foothills Highway', 'Medium', 35, 'Verified', NOW() - INTERVAL 1 DAY),
-(5, 'Suburban Seismic Tremor', 'Earthquake', 'Magnitude 5.2 seismic tremor causing structural cracks in community hospital and local schools.', 'North Ridge Suburb', 'Low', 15, 'Resolved', NOW() - INTERVAL 3 DAY);
+(1, 'Godavari Basin Flash Flood', 'Flood', 'Catastrophic flash flooding following heavy torrential monsoon rains. 3 residential sectors inundated.', 'Sector 4 & 5, Nashik River Basin, Maharashtra', 'Critical', 450, 'Response in Progress', NOW() - INTERVAL 12 HOUR),
+(2, 'Andheri Industrial Estate Commercial Fire', 'Fire', 'Multi-alarm industrial structure fire with heavy toxic smoke spreading to adjacent apartment blocks.', 'MIDC Phase 2, Andheri East, Mumbai', 'High', 120, 'Response in Progress', NOW() - INTERVAL 6 HOUR),
+(3, 'Konkan Coastal Cyclone & Storm Surge', 'Cyclone', 'Severe cyclonic storm approaching coastal shoreline with storm surge up to 4 meters anticipated.', 'Ratnagiri Coastal District, Maharashtra', 'Critical', 1200, 'Reported', NOW() - INTERVAL 3 HOUR),
+(4, 'Western Ghats Foothills Landslide', 'Landslide', 'Sudden landslide blocking Pune-Satara Highway and threatening 15 rural hillside residences.', 'Km 45, Sahyadri Ghat Section', 'Medium', 35, 'Verified', NOW() - INTERVAL 1 DAY),
+(5, 'Kutch Suburban Seismic Tremor', 'Earthquake', 'Magnitude 5.2 seismic tremor causing structural cracks in community hospital and local schools.', 'Bhuj North Suburb, Gujarat', 'Low', 15, 'Resolved', NOW() - INTERVAL 3 DAY);
 
 -- ----------------------------------------------------------------------------
 -- 3. Insert Rescue Teams
 -- ----------------------------------------------------------------------------
 INSERT INTO rescue_teams (team_id, team_name, team_leader, contact_number, team_size, skills, equipment, availability) VALUES
-(1, 'Alpha Aquatic Taskforce', 'Capt. Sarah Connor', '+1-555-0201', 12, 'Flood Rescue, Swiftwater Navigation, Boat Operation, CPR', '4 Inflatable Rafts, 30 Life Jackets, 2 Outboard Motors, Medical Kits', 'Busy'),
-(2, 'Bravo Hazmat & Fire Brigade', 'Capt. Jason Hayes', '+1-555-0210', 16, 'Structural Firefighting, Smoke Extraction, Hazmat Containment, Search & Rescue', '2 Fire Trucks, Breathing Apparatus, Thermal Cameras, Hydraulic Cutters', 'Busy'),
-(3, 'Charlie Mountain & Urban SAR', 'Lt. Marcus Brody', '+1-555-0202', 10, 'Canine Search, Trench Rescue, Drone Reconnaissance, Heavy Lifting', '2 Search Drones, Acoustic Listening Devices, Winches, Hydraulic Jacks', 'Available'),
-(4, 'Delta Emergency Medical Squad', 'Dr. Angela Miller', '+1-555-0230', 8, 'Trauma Triage, Advanced Life Support, Mobile Surgical Care, Field First Aid', '2 Mobile Ambulances, Defibrillators, Oxygen Concentrators, Trauma Bags', 'Available'),
-(5, 'Echo Rapid Evacuation Corps', 'Sgt. Frank Castle', '+1-555-0240', 14, 'Mass Evacuation, Shoreline Transport, Traffic Management, Crowd Control', '3 All-Terrain Troop Transports, Megaphones, High-Water Ford Vehicles', 'Available');
+(1, 'NDRF 5th Bn Aquatic Taskforce', 'Insp. Vikram Rathore', '+91-98201-22001', 12, 'Flood Rescue, Swiftwater Navigation, Boat Operation, CPR', '4 Inflatable Rafts, 30 Life Jackets, 2 Outboard Motors, Medical Kits', 'Busy'),
+(2, 'Agni Hazmat & Fire Brigade', 'Capt. Suresh Verma', '+91-98201-22010', 16, 'Structural Firefighting, Smoke Extraction, Hazmat Containment, Search & Rescue', '2 Fire Trucks, Breathing Apparatus, Thermal Cameras, Hydraulic Cutters', 'Busy'),
+(3, 'Garuda Mountain & Urban SAR', 'Cmdr. Arjun Nair', '+91-98201-22002', 10, 'Canine Search, Trench Rescue, Drone Reconnaissance, Heavy Lifting', '2 Search Drones, Acoustic Listening Devices, Winches, Hydraulic Jacks', 'Available'),
+(4, 'Sanjeevani Emergency Medical Squad', 'Dr. Meera Kulkarni', '+91-98201-22030', 8, 'Trauma Triage, Advanced Life Support, Mobile Surgical Care, Field First Aid', '2 Mobile Ambulances, Defibrillators, Oxygen Concentrators, Trauma Bags', 'Available'),
+(5, 'Sankat Mochan Rapid Evacuation Corps', 'Sub-Insp. Karthik Reddy', '+91-98201-22040', 14, 'Mass Evacuation, Shoreline Transport, Traffic Management, Crowd Control', '3 All-Terrain Troop Transports, Megaphones, High-Water Ford Vehicles', 'Available');
 
 -- ----------------------------------------------------------------------------
 -- 4. Insert Rescue Team Assignments
@@ -66,11 +66,11 @@ INSERT INTO assignments (assignment_id, disaster_id, team_id, assigned_by, assig
 -- 5. Insert Victims
 -- ----------------------------------------------------------------------------
 INSERT INTO victims (victim_id, disaster_id, full_name, age, contact_number, group_size, location, assistance_required, medical_status) VALUES
-(1, 1, 'Johnathan Miller', 42, '+1-555-4001', 4, 'Roof of House 42, River Valley Sector 4', 'Rooftop evacuation needed; water rising fast', 'Hypothermia symptoms'),
-(2, 1, 'Elena Rostova', 68, '+1-555-4002', 2, 'Apartment 2B, Greenview Avenue', 'Wheelchair-bound senior citizen needing transport', 'Diabetic, needs insulin & dry shelter'),
-(3, 2, 'Carlos Mendoza', 35, '+1-555-4003', 1, '3rd Floor Balcony, Downtown Commercial Hub', 'Smoke inhalation, trapped by stairwell flames', 'Acute Respiratory Distress'),
-(4, 3, 'Priya Sharma', 29, '+1-555-4004', 5, 'Fisherman Colony Pier 3, Bay Area', 'Early evacuation shelter for family with 2 toddlers', 'Normal'),
-(5, 4, 'Robert Jenkins', 55, '+1-555-4005', 3, 'Mile Marker 46 Hill Cabin', 'Isolated by debris flow, power cut, road blocked', 'Minor abrasions');
+(1, 1, 'Ramesh Patil', 42, '+91-98201-44001', 4, 'Terrace of House 42, Sector 4, Nashik', 'Rooftop evacuation needed; water rising fast', 'Hypothermia symptoms'),
+(2, 1, 'Savita Deshpande', 68, '+91-98201-44002', 2, 'Flat 2B, Shanti Niketan Society', 'Wheelchair-bound senior citizen needing transport', 'Diabetic, needs insulin & dry shelter'),
+(3, 2, 'Imran Shaikh', 35, '+91-98201-44003', 1, '3rd Floor Balcony, MIDC Commercial Hub', 'Smoke inhalation, trapped by stairwell flames', 'Acute Respiratory Distress'),
+(4, 3, 'Priya Sharma', 29, '+91-98201-44004', 5, 'Koliwada Pier 3, Ratnagiri Coast', 'Early evacuation shelter for family with 2 toddlers', 'Normal'),
+(5, 4, 'Mahesh Jadhav', 55, '+91-98201-44005', 3, 'Km 46 Hilltop Hamlet, Sahyadri Ghat', 'Isolated by debris flow, power cut, road blocked', 'Minor abrasions');
 
 -- ----------------------------------------------------------------------------
 -- 6. Insert Help Requests
@@ -109,10 +109,10 @@ INSERT INTO resource_distributions (distribution_id, resource_id, disaster_id, q
 -- 9. Insert Shelters
 -- ----------------------------------------------------------------------------
 INSERT INTO shelters (shelter_id, shelter_name, location, total_capacity, current_occupancy, contact_number, status) VALUES
-(1, 'Civic Memorial Community Center', '100 Public Square, Midtown', 300, 85, '+1-555-7001', 'Open'),
-(2, 'Westside Sports Complex Arena', '450 Stadium Way, Westside', 600, 240, '+1-555-7002', 'Open'),
-(3, 'Highland Secondary School Gym', '1200 Highland Road, North Ridge', 200, 195, '+1-555-7003', 'Open'),
-(4, 'Bay Shore Maritime Terminal Hall', 'Pier 9 Harbor Boulevard, Coastal District', 150, 150, '+1-555-7004', 'Full');
+(1, 'Shivaji Nagar Community Hall', '100 Station Road, Nashik', 300, 85, '+91-98201-77001', 'Open'),
+(2, 'Andheri Sports Complex Arena', '450 Veera Desai Road, Mumbai', 600, 240, '+91-98201-77002', 'Open'),
+(3, 'Sahyadri Vidyalaya School Gym', '1200 Tilak Road, Pune', 200, 195, '+91-98201-77003', 'Open'),
+(4, 'Ratnagiri Port Terminal Hall', 'Jetty Road, Ratnagiri Coast', 150, 150, '+91-98201-77004', 'Full');
 
 -- ----------------------------------------------------------------------------
 -- 10. Insert Shelter Registrations

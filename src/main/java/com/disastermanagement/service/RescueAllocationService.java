@@ -2,7 +2,6 @@ package com.disastermanagement.service;
 
 import com.disastermanagement.dao.AssignmentDAO;
 import com.disastermanagement.dao.AuditLogDAO;
-import com.disastermanagement.dao.DisasterDAO;
 import com.disastermanagement.dao.RescueTeamDAO;
 import com.disastermanagement.exception.DatabaseException;
 import com.disastermanagement.exception.InvalidAssignmentException;
@@ -12,8 +11,6 @@ import com.disastermanagement.model.RescueTeam;
 import com.disastermanagement.model.User;
 
 import java.util.ArrayList;
-import java.util.Collections;
-import java.util.Comparator;
 import java.util.List;
 import java.util.Locale;
 
@@ -24,13 +21,11 @@ import java.util.Locale;
  */
 public class RescueAllocationService {
 
-    private final DisasterDAO disasterDAO;
     private final RescueTeamDAO teamDAO;
     private final AssignmentDAO assignmentDAO;
     private final AuditLogDAO auditDAO;
 
     public RescueAllocationService() {
-        this.disasterDAO = new DisasterDAO();
         this.teamDAO = new RescueTeamDAO();
         this.assignmentDAO = new AssignmentDAO();
         this.auditDAO = new AuditLogDAO();

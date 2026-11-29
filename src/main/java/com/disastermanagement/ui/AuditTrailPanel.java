@@ -7,7 +7,6 @@ import com.disastermanagement.util.UITheme;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
-import javax.swing.border.LineBorder;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
 import java.util.List;
@@ -17,14 +16,12 @@ import java.util.List;
  */
 public class AuditTrailPanel extends JPanel {
 
-    private final User currentUser;
     private final AuditLogDAO auditDAO = new AuditLogDAO();
 
     private JTable table;
     private DefaultTableModel tableModel;
 
     public AuditTrailPanel(User user) {
-        this.currentUser = user;
         setLayout(new BorderLayout(16, 16));
         setBackground(UITheme.BG_MAIN);
         setBorder(new EmptyBorder(20, 24, 24, 24));

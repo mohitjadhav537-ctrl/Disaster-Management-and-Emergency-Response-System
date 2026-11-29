@@ -10,7 +10,6 @@ import com.disastermanagement.util.UITheme;
 
 import javax.swing.*;
 import javax.swing.border.EmptyBorder;
-import javax.swing.border.LineBorder;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
@@ -42,33 +41,33 @@ public class ResourcePanel extends JPanel {
     }
 
     private void initComponents() {
-        JPanel topPanel = new JPanel(new BorderLayout());
+        JPanel topPanel = new JPanel(new BorderLayout(0, 10));
         topPanel.setBackground(UITheme.BG_MAIN);
 
         JLabel titleLabel = new JLabel("Relief Inventory & Supply Logistics Tracking");
         titleLabel.setFont(UITheme.FONT_HEADER_LARGE);
         titleLabel.setForeground(UITheme.PRIMARY_NAVY);
 
-        JPanel btnPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
+        JPanel btnPanel = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
         btnPanel.setBackground(UITheme.BG_MAIN);
 
         JButton addResBtn = UITheme.createPrimaryButton("+ Add Relief Supply Item");
         addResBtn.addActionListener(e -> showAddResourceDialog());
         btnPanel.add(addResBtn);
 
-        JButton distBtn = UITheme.createSuccessButton("🚚 Distribute Supplies to Incident");
+        JButton distBtn = UITheme.createSuccessButton("Distribute Supplies to Incident");
         distBtn.addActionListener(e -> showDistributeDialog());
         btnPanel.add(distBtn);
 
-        JButton refreshBtn = UITheme.createSecondaryButton("↻ Refresh");
+        JButton refreshBtn = UITheme.createSecondaryButton("Refresh");
         refreshBtn.addActionListener(e -> {
             loadInventory();
             loadDistributions();
         });
         btnPanel.add(refreshBtn);
 
-        topPanel.add(titleLabel, BorderLayout.WEST);
-        topPanel.add(btnPanel, BorderLayout.EAST);
+        topPanel.add(titleLabel, BorderLayout.NORTH);
+        topPanel.add(btnPanel, BorderLayout.SOUTH);
         add(topPanel, BorderLayout.NORTH);
 
         // Center Tabbed Pane: (1) Inventory Warehouse and (2) Distribution History

@@ -53,7 +53,7 @@ public class DashboardFrame extends JFrame {
         topBar.setBackground(UITheme.PRIMARY_NAVY);
         topBar.setBorder(new EmptyBorder(12, 20, 12, 20));
 
-        JLabel appTitle = new JLabel("🚨 EMERGENCY DISASTER MANAGEMENT SYSTEM");
+        JLabel appTitle = new JLabel("EMERGENCY DISASTER MANAGEMENT SYSTEM");
         appTitle.setFont(UITheme.FONT_HEADER_MEDIUM);
         appTitle.setForeground(Color.WHITE);
 
@@ -99,24 +99,24 @@ public class DashboardFrame extends JFrame {
         sidebar.add(Box.createVerticalStrut(12));
 
         // Create Navigation Items based on User Role
-        addNavButton(sidebar, "📊 Dashboard Overview", "OVERVIEW");
-        addNavButton(sidebar, "⚠️ Disaster Incidents", "DISASTERS");
+        addNavButton(sidebar, "Dashboard Overview", "OVERVIEW");
+        addNavButton(sidebar, "Disaster Incidents", "DISASTERS");
 
         if (currentUser.hasAdminPrivileges() || "Rescue Officer".equalsIgnoreCase(currentUser.getRole())) {
-            addNavButton(sidebar, "🚒 Rescue Teams", "TEAMS");
-            addNavButton(sidebar, "🎯 Priority Allocation", "ALLOCATION");
+            addNavButton(sidebar, "Rescue Teams", "TEAMS");
+            addNavButton(sidebar, "Priority Allocation", "ALLOCATION");
         }
 
-        addNavButton(sidebar, "👥 Victims & Help Requests", "VICTIMS");
-        addNavButton(sidebar, "📦 Relief Inventory", "RESOURCES");
-        addNavButton(sidebar, "🏠 Emergency Shelters", "SHELTERS");
+        addNavButton(sidebar, "Victims & Help Requests", "VICTIMS");
+        addNavButton(sidebar, "Relief Inventory", "RESOURCES");
+        addNavButton(sidebar, "Emergency Shelters", "SHELTERS");
 
         if (currentUser.hasAdminPrivileges() || "Rescue Officer".equalsIgnoreCase(currentUser.getRole())) {
-            addNavButton(sidebar, "📈 Analytical Reports", "REPORTS");
+            addNavButton(sidebar, "Analytical Reports", "REPORTS");
         }
 
         if (currentUser.hasAdminPrivileges()) {
-            addNavButton(sidebar, "🔒 Audit Trail Log", "AUDIT");
+            addNavButton(sidebar, "Audit Trail Log", "AUDIT");
         }
 
         sidebar.add(Box.createVerticalGlue());

@@ -7,7 +7,6 @@ import com.disastermanagement.model.HelpRequest;
 import java.sql.*;
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Optional;
 
 /**
  * Data Access Object for help_requests table.

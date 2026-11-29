@@ -17,7 +17,6 @@ import java.awt.*;
  */
 public class ReportsPanel extends JPanel {
 
-    private final User currentUser;
     private final ReportService reportService = new ReportService();
 
     private JComboBox<String> reportTypeBox;
@@ -26,7 +25,6 @@ public class ReportsPanel extends JPanel {
     private JLabel recordCountLabel;
 
     public ReportsPanel(User user) {
-        this.currentUser = user;
         setLayout(new BorderLayout(16, 16));
         setBackground(UITheme.BG_MAIN);
         setBorder(new EmptyBorder(20, 24, 24, 24));

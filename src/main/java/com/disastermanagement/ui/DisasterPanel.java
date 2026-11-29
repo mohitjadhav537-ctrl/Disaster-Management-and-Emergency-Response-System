@@ -68,17 +68,32 @@ public class DisasterPanel extends JPanel {
         topPanel.add(titleRow);
         topPanel.add(Box.createVerticalStrut(14));
 
-        // Filter / Search Toolbar Card
+        // Filter / Search Toolbar Card (2 clean rows so buttons never wrap or clip)
         JPanel filterCard = UITheme.createCardPanel();
-        filterCard.setLayout(new FlowLayout(FlowLayout.LEFT, 12, 6));
+        filterCard.setLayout(new GridLayout(2, 1, 0, 6));
 
-        searchField = new JTextField(15);
+        JPanel filterRow1 = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 2));
+        filterRow1.setBackground(Color.WHITE);
+
+        searchField = new JTextField(16);
         searchField.setFont(UITheme.FONT_BODY);
         searchField.setToolTipText("Search title, location or description");
 
         typeFilter = new JComboBox<>(new String[]{"All Types", "Flood", "Earthquake", "Fire", "Cyclone", "Landslide", "Other"});
         severityFilter = new JComboBox<>(new String[]{"All Severities", "Critical", "High", "Medium", "Low"});
         statusFilter = new JComboBox<>(new String[]{"All Statuses", "Reported", "Verified", "Response in Progress", "Resolved", "Closed"});
+
+        filterRow1.add(new JLabel("Keyword:"));
+        filterRow1.add(searchField);
+        filterRow1.add(new JLabel("Type:"));
+        filterRow1.add(typeFilter);
+        filterRow1.add(new JLabel("Severity:"));
+        filterRow1.add(severityFilter);
+        filterRow1.add(new JLabel("Status:"));
+        filterRow1.add(statusFilter);
+
+        JPanel filterRow2 = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 2));
+        filterRow2.setBackground(Color.WHITE);
 
         JButton searchBtn = UITheme.createPrimaryButton("Search / Filter");
         searchBtn.addActionListener(e -> applyFilter());
@@ -92,16 +107,11 @@ public class DisasterPanel extends JPanel {
             loadDisasters();
         });
 
-        filterCard.add(new JLabel("Keyword:"));
-        filterCard.add(searchField);
-        filterCard.add(new JLabel("Type:"));
-        filterCard.add(typeFilter);
-        filterCard.add(new JLabel("Severity:"));
-        filterCard.add(severityFilter);
-        filterCard.add(new JLabel("Status:"));
-        filterCard.add(statusFilter);
-        filterCard.add(searchBtn);
-        filterCard.add(clearBtn);
+        filterRow2.add(searchBtn);
+        filterRow2.add(clearBtn);
+
+        filterCard.add(filterRow1);
+        filterCard.add(filterRow2);
 
         topPanel.add(filterCard);
         add(topPanel, BorderLayout.NORTH);
